@@ -21,3 +21,5 @@ pubspec_overrides.yaml
 # Serverpod App Studio: this machine's preview address and screenshots
 .appstudio/preview.json
 .appstudio/screenshots/
+
+bumblebee_server/.serverpod_old/
