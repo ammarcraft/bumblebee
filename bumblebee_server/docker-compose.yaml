@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bumblebee
+      POSTGRES_PASSWORD: "wBJnysXkaSOl_diGGUz_a10PZDN054cQ"
+    volumes:
+      - bumblebee_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "h34OFkfvRVThNCQCgMZ7Jj0HyQR075jb"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: bumblebee_test
+      POSTGRES_PASSWORD: "CC9P0jz3il77dW50QcUe2hnsW4lm03rF"
+    volumes:
+      - bumblebee_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "N6JqzJzFiLKAY_BjWVHyDn1J0Oh7qCjp"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  bumblebee_data:
+  bumblebee_test_data:
