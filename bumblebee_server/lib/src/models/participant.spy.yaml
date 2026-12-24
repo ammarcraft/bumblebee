@@ -1,0 +1,23 @@
+### A participant inside a BumbleBee room (host or player).
+class: Participant
+table: participant
+fields:
+  ### Foreign key to the parent room.
+  roomId: int, relation(parent=room, onDelete=Cascade)
+  ### Display nickname chosen by the participant.
+  nickname: String
+  ### Role in the room: host or player.
+  role: String
+  ### Whether this participant is currently active in the room.
+  isActive: bool, default=true
+  ### Server-only token used to verify participant/host actions without forced login.
+  sessionToken: String?, scope=serverOnly
+  ### Timestamp when the participant joined.
+  joinedAt: DateTime, default=now
+indexes:
+  participant_room_idx:
+    fields: roomId
+  participant_room_nickname_idx:
+    fields: roomId, nickname
+  participant_token_idx:
+    fields: sessionToken

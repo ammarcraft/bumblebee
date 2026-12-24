@@ -17,6 +17,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../endpoints/room_endpoint.dart' as _io7erjyw;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -42,6 +43,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'jwtRefresh',
+          null,
+        ),
+      'room': _io7erjyw.RoomEndpoint()
+        ..initialize(
+          server,
+          'room',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -342,6 +349,195 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['room'] = _is.EndpointConnector(
+      name: 'room',
+      endpoint: endpoints['room']!,
+      methodConnectors: {
+        'createRoom': _is.MethodConnector(
+          name: 'createRoom',
+          params: {
+            'title': _is.ParameterDescription(
+              name: 'title',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'hostNickname': _is.ParameterDescription(
+              name: 'hostNickname',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _io7erjyw.RoomEndpoint).createRoom(
+                    session,
+                    params['title'],
+                    params['hostNickname'],
+                  ),
+        ),
+        'joinRoom': _is.MethodConnector(
+          name: 'joinRoom',
+          params: {
+            'joinCode': _is.ParameterDescription(
+              name: 'joinCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'nickname': _is.ParameterDescription(
+              name: 'nickname',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['room'] as _io7erjyw.RoomEndpoint).joinRoom(
+                session,
+                params['joinCode'],
+                params['nickname'],
+              ),
+        ),
+        'getRoomSnapshot': _is.MethodConnector(
+          name: 'getRoomSnapshot',
+          params: {
+            'roomId': _is.ParameterDescription(
+              name: 'roomId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'callerToken': _is.ParameterDescription(
+              name: 'callerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _io7erjyw.RoomEndpoint).getRoomSnapshot(
+                    session,
+                    params['roomId'],
+                    params['callerToken'],
+                  ),
+        ),
+        'updateRoomStatus': _is.MethodConnector(
+          name: 'updateRoomStatus',
+          params: {
+            'roomId': _is.ParameterDescription(
+              name: 'roomId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'status': _is.ParameterDescription(
+              name: 'status',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'callerToken': _is.ParameterDescription(
+              name: 'callerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['room'] as _io7erjyw.RoomEndpoint)
+                  .updateRoomStatus(
+                    session,
+                    params['roomId'],
+                    params['status'],
+                    params['callerToken'],
+                  ),
+        ),
+        'endAndCleanupRoom': _is.MethodConnector(
+          name: 'endAndCleanupRoom',
+          params: {
+            'roomId': _is.ParameterDescription(
+              name: 'roomId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'callerToken': _is.ParameterDescription(
+              name: 'callerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['room'] as _io7erjyw.RoomEndpoint)
+                  .endAndCleanupRoom(
+                    session,
+                    params['roomId'],
+                    params['callerToken'],
+                  ),
+        ),
+        'leaveRoom': _is.MethodConnector(
+          name: 'leaveRoom',
+          params: {
+            'roomId': _is.ParameterDescription(
+              name: 'roomId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'callerToken': _is.ParameterDescription(
+              name: 'callerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['room'] as _io7erjyw.RoomEndpoint).leaveRoom(
+                    session,
+                    params['roomId'],
+                    params['callerToken'],
+                  ),
+        ),
+        'watchRoomEvents': _is.MethodStreamConnector(
+          name: 'watchRoomEvents',
+          params: {
+            'roomId': _is.ParameterDescription(
+              name: 'roomId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'callerToken': _is.ParameterDescription(
+              name: 'callerToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) =>
+                  (endpoints['room'] as _io7erjyw.RoomEndpoint).watchRoomEvents(
+                    session,
+                    params['roomId'],
+                    params['callerToken'],
+                  ),
         ),
       },
     );

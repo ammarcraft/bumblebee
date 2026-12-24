@@ -1,0 +1,20 @@
+### A collaborative BumbleBee room for real-time study and brainstorming.
+class: Room
+table: room
+fields:
+  ### Short 6-character uppercase join code (e.g. BEE42X).
+  joinCode: String
+  ### Display title of the study/brainstorm room.
+  title: String
+  ### Room lifecycle status: waiting, live, or ended.
+  status: String, default='waiting'
+  ### JSON configuration for workflow pipeline toggles.
+  workflowConfigJson: String, default='{}'
+  ### Timestamp when the room was created.
+  createdAt: DateTime, default=now
+  ### Timestamp when the room was ended, if applicable.
+  endedAt: DateTime?
+indexes:
+  room_join_code_idx:
+    fields: joinCode
+    unique: true

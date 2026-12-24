@@ -29,7 +29,9 @@ dependencies:
   cupertino_icons: ^1.0.5
   flutter:
     sdk: flutter
+  flutter_riverpod: ^2.6.1
   google_fonts: ^8.1.0
+  qr_flutter: ^4.1.0
   bumblebee_client:
     path: ../bumblebee_client
   serverpod_flutter: 4.2.0

@@ -13,5 +13,13 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+room:
+  - createRoom:
+  - joinRoom:
+  - getRoomSnapshot:
+  - updateRoomStatus:
+  - endAndCleanupRoom:
+  - leaveRoom:
+  - watchRoomEvents:
 greeting:
   - hello:

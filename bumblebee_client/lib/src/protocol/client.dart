@@ -13,6 +13,10 @@
 import 'dart:async' as _ida;
 import 'package:bumblebee_client/src/protocol/greetings/greeting.dart'
     as _ium39ai2;
+import 'package:bumblebee_client/src/protocol/room.dart' as _iybw4jpm;
+import 'package:bumblebee_client/src/protocol/room_event.dart' as _icgzdwk3;
+import 'package:bumblebee_client/src/protocol/room_session.dart' as _iw8a3k40;
+import 'package:bumblebee_client/src/protocol/room_snapshot.dart' as _imwjq49b;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -352,6 +356,120 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// Endpoint managing instant study/brainstorm rooms, anonymous nickname joins,
+/// host-authorized lifecycle transitions, and real-time room event streams.
+/// {@category Endpoint}
+class EndpointRoom extends _isc.EndpointRef {
+  EndpointRoom(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'room';
+
+  /// Creates a new room with a unique 6-character join code and registers the
+  /// creator as the host participant.
+  _ida.Future<_iw8a3k40.RoomSession> createRoom(
+    String title,
+    String hostNickname,
+  ) => caller.callServerEndpoint<_iw8a3k40.RoomSession>(
+    'room',
+    'createRoom',
+    {
+      'title': title,
+      'hostNickname': hostNickname,
+    },
+  );
+
+  /// Joins an active room anonymously using its 6-character [joinCode] and a
+  /// chosen [nickname], returning the full persisted snapshot for recovery.
+  _ida.Future<_iw8a3k40.RoomSession> joinRoom(
+    String joinCode,
+    String nickname,
+  ) => caller.callServerEndpoint<_iw8a3k40.RoomSession>(
+    'room',
+    'joinRoom',
+    {
+      'joinCode': joinCode,
+      'nickname': nickname,
+    },
+  );
+
+  /// Fetches the latest persisted [RoomSnapshot] for late-joiner or reconnect
+  /// recovery.
+  _ida.Future<_imwjq49b.RoomSnapshot> getRoomSnapshot(
+    int roomId,
+    String callerToken,
+  ) => caller.callServerEndpoint<_imwjq49b.RoomSnapshot>(
+    'room',
+    'getRoomSnapshot',
+    {
+      'roomId': roomId,
+      'callerToken': callerToken,
+    },
+  );
+
+  /// Updates the room status (`waiting`, `live`, or `ended`). Host-only.
+  _ida.Future<_iybw4jpm.Room> updateRoomStatus(
+    int roomId,
+    String status,
+    String callerToken,
+  ) => caller.callServerEndpoint<_iybw4jpm.Room>(
+    'room',
+    'updateRoomStatus',
+    {
+      'roomId': roomId,
+      'status': status,
+      'callerToken': callerToken,
+    },
+  );
+
+  /// Ends the room and cleans temporary live participant session state.
+  /// Host-only.
+  _ida.Future<_iybw4jpm.Room> endAndCleanupRoom(
+    int roomId,
+    String callerToken,
+  ) => caller.callServerEndpoint<_iybw4jpm.Room>(
+    'room',
+    'endAndCleanupRoom',
+    {
+      'roomId': roomId,
+      'callerToken': callerToken,
+    },
+  );
+
+  /// Marks the calling participant as inactive and notifies the room.
+  _ida.Future<void> leaveRoom(
+    int roomId,
+    String callerToken,
+  ) => caller.callServerEndpoint<void>(
+    'room',
+    'leaveRoom',
+    {
+      'roomId': roomId,
+      'callerToken': callerToken,
+    },
+  );
+
+  /// Streams real-time room events (`sync_snapshot`, `participant_joined`,
+  /// `participant_left`, `room_status_changed`, `room_ended`) to connected
+  /// devices.
+  _ida.Stream<_icgzdwk3.RoomEvent> watchRoomEvents(
+    int roomId,
+    String callerToken,
+  ) =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_icgzdwk3.RoomEvent>,
+        _icgzdwk3.RoomEvent
+      >(
+        'room',
+        'watchRoomEvents',
+        {
+          'roomId': roomId,
+          'callerToken': callerToken,
+        },
+        {},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -412,6 +530,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
+  late final EndpointRoom room = EndpointRoom(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final Modules modules = Modules(this);
@@ -420,6 +540,7 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'room': room,
     'greeting': greeting,
   };
 

@@ -1,0 +1,10 @@
+### Real-time room event broadcast over Serverpod streams.
+class: RoomEvent
+fields:
+  eventType: String
+  roomId: int
+  room: Room?
+  participant: Participant?
+  snapshot: RoomSnapshot?
+  message: String?
+  timestamp: DateTime

@@ -17,7 +17,19 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'participant.dart' as _ih83ei55;
+import 'room.dart' as _ieflxecy;
+import 'room_event.dart' as _iruib8ha;
+import 'room_exception.dart' as _izjkwir9;
+import 'room_session.dart' as _izjhgoj0;
+import 'room_snapshot.dart' as _idho5v64;
 export 'greetings/greeting.dart';
+export 'participant.dart';
+export 'room.dart';
+export 'room_event.dart';
+export 'room_exception.dart';
+export 'room_session.dart';
+export 'room_snapshot.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -34,13 +46,34 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_ih83ei55.Participant>,
+          _isc.getType<_ieflxecy.Room>,
+          _isc.getType<_iruib8ha.RoomEvent>,
+          _isc.getType<_izjkwir9.RoomException>,
+          _isc.getType<_izjhgoj0.RoomSession>,
+          _isc.getType<_idho5v64.RoomSnapshot>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_ih83ei55.Participant?>,
+          _isc.getType<_ieflxecy.Room?>,
+          _isc.getType<_iruib8ha.RoomEvent?>,
+          _isc.getType<_izjkwir9.RoomException?>,
+          _isc.getType<_izjhgoj0.RoomSession?>,
+          _isc.getType<_idho5v64.RoomSnapshot?>,
+          _isc.getType<List<_ih83ei55.Participant>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Greeting',
+          'Participant',
+          'Room',
+          'RoomEvent',
+          'RoomException',
+          'RoomSession',
+          'RoomSnapshot',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -70,8 +103,51 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _ih83ei55.Participant) {
+      return _ih83ei55.Participant.fromJson(data) as T;
+    }
+    if (t == _ieflxecy.Room) {
+      return _ieflxecy.Room.fromJson(data) as T;
+    }
+    if (t == _iruib8ha.RoomEvent) {
+      return _iruib8ha.RoomEvent.fromJson(data) as T;
+    }
+    if (t == _izjkwir9.RoomException) {
+      return _izjkwir9.RoomException.fromJson(data) as T;
+    }
+    if (t == _izjhgoj0.RoomSession) {
+      return _izjhgoj0.RoomSession.fromJson(data) as T;
+    }
+    if (t == _idho5v64.RoomSnapshot) {
+      return _idho5v64.RoomSnapshot.fromJson(data) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ih83ei55.Participant?>()) {
+      return (data != null ? _ih83ei55.Participant.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ieflxecy.Room?>()) {
+      return (data != null ? _ieflxecy.Room.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iruib8ha.RoomEvent?>()) {
+      return (data != null ? _iruib8ha.RoomEvent.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_izjkwir9.RoomException?>()) {
+      return (data != null ? _izjkwir9.RoomException.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_izjhgoj0.RoomSession?>()) {
+      return (data != null ? _izjhgoj0.RoomSession.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_idho5v64.RoomSnapshot?>()) {
+      return (data != null ? _idho5v64.RoomSnapshot.fromJson(data) : null) as T;
+    }
+    if (t == List<_ih83ei55.Participant>) {
+      return (data as List)
+              .map((e) => deserialize<_ih83ei55.Participant>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -89,6 +165,12 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _ih83ei55.Participant => 'Participant',
+      _ieflxecy.Room => 'Room',
+      _iruib8ha.RoomEvent => 'RoomEvent',
+      _izjkwir9.RoomException => 'RoomException',
+      _izjhgoj0.RoomSession => 'RoomSession',
+      _idho5v64.RoomSnapshot => 'RoomSnapshot',
       _ => null,
     };
   }
@@ -105,6 +187,18 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _ih83ei55.Participant():
+        return 'Participant';
+      case _ieflxecy.Room():
+        return 'Room';
+      case _iruib8ha.RoomEvent():
+        return 'RoomEvent';
+      case _izjkwir9.RoomException():
+        return 'RoomException';
+      case _izjhgoj0.RoomSession():
+        return 'RoomSession';
+      case _idho5v64.RoomSnapshot():
+        return 'RoomSnapshot';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -129,6 +223,24 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'Participant') {
+      return deserialize<_ih83ei55.Participant>(data['data']);
+    }
+    if (dataClassName == 'Room') {
+      return deserialize<_ieflxecy.Room>(data['data']);
+    }
+    if (dataClassName == 'RoomEvent') {
+      return deserialize<_iruib8ha.RoomEvent>(data['data']);
+    }
+    if (dataClassName == 'RoomException') {
+      return deserialize<_izjkwir9.RoomException>(data['data']);
+    }
+    if (dataClassName == 'RoomSession') {
+      return deserialize<_izjhgoj0.RoomSession>(data['data']);
+    }
+    if (dataClassName == 'RoomSnapshot') {
+      return deserialize<_idho5v64.RoomSnapshot>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

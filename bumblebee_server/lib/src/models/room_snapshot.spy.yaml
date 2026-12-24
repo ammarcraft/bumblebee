@@ -1,0 +1,6 @@
+### Full persisted room state snapshot for initial load and late-joiner recovery.
+class: RoomSnapshot
+fields:
+  room: Room
+  participants: List<Participant>
+  serverTime: DateTime

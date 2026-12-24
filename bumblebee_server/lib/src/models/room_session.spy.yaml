@@ -1,0 +1,7 @@
+### Authenticated room session payload returned on room creation or join.
+class: RoomSession
+fields:
+  room: Room
+  participant: Participant
+  callerToken: String
+  snapshot: RoomSnapshot

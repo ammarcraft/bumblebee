@@ -1,0 +1,5 @@
+### Serializable exception for room validation and authorization errors.
+exception: RoomException
+fields:
+  message: String
+  code: String
